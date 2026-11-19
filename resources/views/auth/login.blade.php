@@ -13,7 +13,7 @@
             <div class="col-md-5 col-lg-4">
                 <div class="card shadow-sm border-0 rounded-3">
                     <div class="card-header bg-dark text-white text-center py-3 rounded-top-3">
-                        <h5 class="mb-0 fw-semibold">Welcome Back</h5>
+                        <h5 class="mb-0 fw-semibold">Welcome</h5>
                         <small class="text-white-50">Silakan masuk ke akun Anda</small>
                     </div>
                     <div class="card-body p-4">
