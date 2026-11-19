@@ -1,11 +1,11 @@
 <?php
 
-use App\Http\Controllers\TeknisiController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ArtikelController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('artikel.index');
 });
 
-Route::resource('teknisi', TeknisiController::class)
-    ->parameters(['teknisi' => 'teknisi']);
+
+Route::resource('artikel', ArtikelController::class);
