@@ -1,14 +1,11 @@
 <?php
 
+use App\Http\Controllers\TeknisiController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\GangguanController;
 
-Route::get('/gangguan', [GangguanController::class, 'index']);
+Route::get('/', function () {
+    return view('welcome');
+});
 
-Route::post('/gangguan', [GangguanController::class, 'store']);
-
-Route::get('/gangguan/{id}/edit', [GangguanController::class, 'edit']);
-
-Route::put('/gangguan/{id}', [GangguanController::class, 'update']);
-
-Route::delete('/gangguan/{id}', [GangguanController::class, 'destroy']);
+Route::resource('teknisi', TeknisiController::class)
+    ->parameters(['teknisi' => 'teknisi']);
