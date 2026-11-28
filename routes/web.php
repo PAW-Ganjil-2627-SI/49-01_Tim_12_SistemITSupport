@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArtikelController;
+use App\Http\Controllers\ArtikelSolusiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GangguanController;
@@ -48,10 +49,7 @@ Route::middleware(['auth', 'role:admin,teknisi'])->group(function () {
 
 // Modul Individu C: Knowledge Base / Artikel Solusi (akses: admin & kb)
 Route::middleware(['auth', 'role:admin,kb'])->group(function () {
-    Route::get('/knowledge-base', function () {
-        $daftarTeknisi = collect();
-        $cari = '';
-        $keahlian = '';
-        return view('teknisi.index', compact('daftarTeknisi', 'cari', 'keahlian'));
-    })->name('kb.index');
+    Route::get('/knowledge-base', [ArtikelController::class, 'index'])->name('kb.index');
+    Route::resource('artikel', ArtikelController::class)->except(['show']);
+    Route::resource('artikel-solusi', ArtikelSolusiController::class)->except(['show']);
 });
