@@ -55,11 +55,10 @@ Route::middleware(['auth', 'role:admin,kb'])->group(function () {
 });
 
 // Endpoint API untuk praktikum deployment
-<<<<<<< HEAD
 Route::get('/api/ArtikelSolusi', function () {
     return \App\Models\ArtikelSolusi::all();
-=======
+});
+
 Route::get('/api/teknisi', function () {
     return \App\Models\Teknisi::all();
->>>>>>> f2930e6f50075a23b30413ec64aa80594a375e48
 });
